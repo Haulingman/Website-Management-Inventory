@@ -1,0 +1,27 @@
+{
+  "name": "budgeting-ai",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --parallel --filter web --filter api dev",
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api dev",
+    "build": "pnpm --filter web build && pnpm --filter api build",
+    "preview": "pnpm --filter web preview",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d",
+    "db:push": "pnpm --filter api db:push",
+    "db:drop": "pnpm --filter api db:drop",
+    "db:studio": "docker compose --profile tools up -d"
+  },
+  "dependencies": {
+    "pg": "^8.11.3",
+    "drizzle-orm": "^0.39.3",
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

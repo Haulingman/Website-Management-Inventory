@@ -1,0 +1,58 @@
+# ===========================================
+# Budgeting AI — Docker Compose (Development)
+# ===========================================
+# Usage:
+#   Start DB only:        docker compose up -d
+#   Start DB + pgAdmin:   docker compose --profile tools up -d
+#   Stop all:             docker compose --profile tools down
+#   Reset DB data:        docker compose down -v
+
+services:
+  # ── PostgreSQL Database ──────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: budgeting-ai-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-budgeting}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-budgeting123}
+      POSTGRES_DB: ${POSTGRES_DB:-budgeting_ai}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-budgeting} -d ${POSTGRES_DB:-budgeting_ai}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── pgAdmin (optional, use --profile tools) ──
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: budgeting-ai-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@budgetingai.dev}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin123}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - tools
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  default:
+    name: budgeting-ai-network

@@ -1,0 +1,95 @@
+﻿--- TABLES ---
+[
+  {
+    "table_name": "verification"
+  },
+  {
+    "table_name": "user"
+  },
+  {
+    "table_name": "account"
+  },
+  {
+    "table_name": "session"
+  },
+  {
+    "table_name": "budgets"
+  },
+  {
+    "table_name": "categories"
+  },
+  {
+    "table_name": "notification_settings"
+  },
+  {
+    "table_name": "transactions"
+  }
+]
+
+--- TRANSACTION COLUMNS ---
+[
+  {
+    "column_name": "id",
+    "data_type": "uuid"
+  },
+  {
+    "column_name": "date",
+    "data_type": "timestamp without time zone"
+  },
+  {
+    "column_name": "category_id",
+    "data_type": "uuid"
+  },
+  {
+    "column_name": "amount",
+    "data_type": "numeric"
+  },
+  {
+    "column_name": "stock_quantity",
+    "data_type": "integer"
+  },
+  {
+    "column_name": "created_at",
+    "data_type": "timestamp without time zone"
+  },
+  {
+    "column_name": "updated_at",
+    "data_type": "timestamp without time zone"
+  },
+  {
+    "column_name": "status",
+    "data_type": "text"
+  },
+  {
+    "column_name": "department",
+    "data_type": "text"
+  },
+  {
+    "column_name": "notes",
+    "data_type": "text"
+  },
+  {
+    "column_name": "user_id",
+    "data_type": "text"
+  },
+  {
+    "column_name": "item_no",
+    "data_type": "text"
+  },
+  {
+    "column_name": "item_name",
+    "data_type": "text"
+  },
+  {
+    "column_name": "receipt_url",
+    "data_type": "text"
+  },
+  {
+    "column_name": "description",
+    "data_type": "text"
+  },
+  {
+    "column_name": "vendor",
+    "data_type": "text"
+  }
+]
